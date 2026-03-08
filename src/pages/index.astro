@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+---
+
+<BaseLayout title="Ash Smith — Blog" description="Thoughts on web development, TypeScript, and building on the edge.">
+  <section class="mb-14 pb-14 border-b border-gray-200 dark:border-gray-800">
+    <h1 class="text-3xl font-bold mb-4">Hey, I'm Ash.</h1>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+      I'm a Principal Infrastructure Engineer at RegGenome, working somewhere between GPU clusters
+      and browser tabs — building ML infrastructure and model serving pipelines, then building the
+      web systems that make them useful to people. I write here about what I'm working on, working
+      through, and occasionally getting wrong.
+    </p>
+  </section>
+  <section>
+    <h2 class="text-xl font-bold mb-8">Writing</h2>
+    <div class="space-y-10 divide-y divide-gray-100 dark:divide-gray-800">
+      {posts.map((post) => (
+        <div class="pt-10 first:pt-0">
+          <PostCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            slug={post.id}
+            tags={post.data.tags}
+          />
+        </div>
+      ))}
+    </div>
+    {posts.length === 0 && (
+      <p class="text-gray-500 dark:text-gray-400">No posts yet. Check back soon!</p>
+    )}
+  </section>
+</BaseLayout>

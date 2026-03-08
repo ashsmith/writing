@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="About — Ash Smith" description="A little about me and what I do.">
+  <article class="prose prose-gray dark:prose-invert max-w-none prose-a:text-violet-600 dark:prose-a:text-violet-400">
+    <h1>About</h1>
+    <p>
+      I'm Ash — a Principal Infrastructure Engineer at RegGenome, based in the UK. I've been
+      building software for 17 years, working across ML infrastructure and full stack development
+      — GPU inference deployments, model serving pipelines, and the web systems people use to
+      interact with them.
+    </p>
+    <p>
+      I work primarily in Python and TypeScript, running things on Kubernetes across whichever
+      cloud makes sense. After 17 years I've developed strong opinions about shipping fast,
+      iterating in production, and reaching for AI where it genuinely helps. Working at a startup
+      keeps those instincts sharp.
+    </p>
+    <h2>This Site</h2>
+    <p>
+      An excuse to write things down. Built with <a href="https://astro.build">Astro 5</a>,
+      styled with <a href="https://tailwindcss.com">Tailwind CSS v4</a>, and deployed to{" "}
+      <a href="https://workers.cloudflare.com">Cloudflare Workers</a> as a fully static site
+      — because a blog doesn't need a server.
+    </p>
+    <h2>Get in Touch</h2>
+    <p>
+      Find me on <a href="https://github.com/ashsmith">GitHub</a>.
+    </p>
+  </article>
+</BaseLayout>

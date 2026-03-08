@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+
+const tagCounts = posts.reduce<Record<string, number>>((acc, post) => {
+  for (const tag of post.data.tags) {
+    acc[tag] = (acc[tag] ?? 0) + 1;
+  }
+  return acc;
+}, {});
+
+const tags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title="Tags — Ash Smith" description="Browse posts by tag.">
+  <h1 class="text-3xl font-bold mb-8">Tags</h1>
+  {tags.length > 0 ? (
+    <ul class="flex flex-wrap gap-3">
+      {tags.map(([tag, count]) => (
+        <li>
+          <a
+            href={`/tags/${tag}/`}
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 hover:bg-violet-200 dark:hover:bg-violet-900/50 transition-colors font-medium"
+          >
+            {tag}
+            <span class="text-xs opacity-70">({count})</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="text-gray-500 dark:text-gray-400">No tags yet.</p>
+  )}
+</BaseLayout>
