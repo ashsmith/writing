@@ -6,8 +6,6 @@ tags: []
 draft: false
 ---
 
-# Hello World
-
 It's been a while! I've had the itch to put my thoughts onto "paper". I'll be using this space to put my learnings on ML infrastructure and AI.
 
 My last blog post was from 2021 and a lot has changed for me, so I've decided to drop the old posts and start fresh. Tech changes quickly and those posts suffer from a lack of updates.
